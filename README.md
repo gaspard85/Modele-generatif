@@ -40,8 +40,6 @@ $$
 
 ## Contenu du programme
 
-Le projet est volontairement contenu dans un seul fichier, [`flow_matching.py`](flow_matching.py).
-
 | Composant | Rôle |
 |---|---|
 | `creer_donnees` | Produit des données synthétiques de dimension $d\geq2$ : une gaussienne ou un mélange équilibré de deux gaussiennes. |
@@ -69,19 +67,6 @@ Le projet est volontairement contenu dans un seul fichier, [`flow_matching.py`](
 
 Tous les paramètres se modifient directement au début de la fonction `main()` ; le programme n'utilise pas d'arguments en ligne de commande.
 
-## Installation et exécution
-
-Prérequis : Python, PyTorch et Matplotlib.
-
-```bash
-python -m pip install torch matplotlib
-python flow_matching.py
-```
-
-Dans Spyder, il est également possible d'installer les dépendances dans la console IPython avec `%pip install torch matplotlib`, puis de redémarrer le noyau.
-
-Le script affiche les principales pertes et distances dans la console, puis produit une figure unique, enregistrée sous `resultats_flow_matching.png` dans le dossier de travail courant.
-
 ## Évaluation par Wasserstein-2 tranchée
 
 La distance **Sliced Wasserstein-2** compare deux nuages de points en dimension $d$ en :
@@ -93,7 +78,7 @@ La distance **Sliced Wasserstein-2** compare deux nuages de points en dimension 
 
 Elle mesure des différences entre distributions dans toutes les coordonnées, contrairement au seul graphique des deux premières coordonnées.
 
-Trois comparaisons sont affichées : points générés contre nouvelles données cibles, bruit standard contre données cibles, et **référence** entre deux échantillons indépendants de la vraie distribution. Cette référence représente la variabilité liée à l'échantillonnage ; **ce n'est pas une borne inférieure stricte** pour la distance modèle/données.
+Trois comparaisons sont affichées : points générés contre nouvelles données cibles, bruit standard contre données cibles, et référence entre deux échantillons indépendants de la vraie distribution. Cette référence représente la variabilité liée à l'échantillonnage ; ce n'est pas une borne inférieure stricte pour la distance modèle/données.
 
 ## Premiers résultats
 
