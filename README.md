@@ -121,13 +121,3 @@ Variation selon le nombre de pas d'Euler :
 La figure comporte, de gauche à droite : les distributions réelle et générée (deux premières coordonnées), les trajectoires des particules, la loss et sa moyenne glissante, puis SW₂ en fonction du nombre de pas d'Euler.
 
 ![Résultats Flow Matching](resultats_flow_matching.png)
-
-> Pour que l'image s'affiche sur GitHub, exécuter le programme puis ajouter aussi `resultats_flow_matching.png` au dépôt.
-
-## Limites et pistes d'amélioration
-
-- Les données sont synthétiques : les expériences valident d'abord le mécanisme sur des distributions simples.
-- La visualisation 2D ne montre que les deux premières coordonnées des vecteurs.
-- SW₂ est une estimation par projections aléatoires ; les résultats dépendent du nombre de projections et du nombre de points comparés.
-- Pour stabiliser l'évaluation : effectuer plusieurs tirages indépendants et comparer systématiquement les modèles avec des mêmes points initiaux, données tests et directions.
-- Extensions envisageables : mélanges plus complexes ou deux lunes, taux d'apprentissage décroissant, intégration de Heun, puis étude des modèles de diffusion / SDE.
