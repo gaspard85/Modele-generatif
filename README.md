@@ -1,6 +1,6 @@
 # Flow Matching sur données synthétiques
 
-Implémentation pédagogique en **Python / PyTorch** du *Conditional Flow Matching* (CFM) avec un chemin de probabilité linéaire (*CondOT*). Le but est de comprendre comment entraîner un champ de vitesses, puis générer de nouveaux points en intégrant une équation différentielle ordinaire (ODE).
+Implémentation pédagogique en Python / PyTorch du Conditional Flow Matching avec un chemin de probabilité linéaire. Le but est de comprendre comment entraîner un champ de vitesses, puis générer de nouveaux points en intégrant une équation différentielle ordinaire (ODE).
 
 Ce travail s'inscrit dans ma contribution à un projet de recherche de Master 2 Data Science à l'Université d'Angers (groupe de trois), consacré aux modèles génératifs fondés sur les ODE et les SDE. Cette version privilégie un code court, lisible et modifiable plutôt que les performances.
 
@@ -27,11 +27,11 @@ $$
 \mathcal L(\theta)=\mathbb E\left[\left\|u_t^\theta(X_t)-(z-\varepsilon)\right\|^2\right].
 $$
 
-Dans le programme, `.mean()` moyenne les erreurs sur **les échantillons et les coordonnées** : la loss codée correspond donc à la formule ci-dessus divisée par $d$. Cette normalisation ne change pas les minimiseurs de la loss.
+Dans le programme, `.mean()` moyenne les erreurs sur les échantillons et les coordonnées : la loss codée correspond donc à la formule ci-dessus divisée par $d$. Cette normalisation ne change pas les minimiseurs de la loss.
 
 La perte ne doit pas nécessairement tendre vers zéro : un même couple $(X_t,t)$ peut correspondre à différentes vitesses cibles selon le couple $(z,\varepsilon)$ tiré. Le réseau apprend leur moyenne conditionnelle.
 
-Après l'entraînement, on part d'un nouveau bruit gaussien et on applique le schéma d'**Euler explicite** :
+Après l'entraînement, on part d'un nouveau bruit gaussien et on applique le schéma d'Euler explicite :
 
 $$
 X_{k+1}=X_k+\Delta t\,u_{t_k}^\theta(X_k),
